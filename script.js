@@ -31,7 +31,7 @@ var projects = [
     role: "Designed and developed the application interface, AI video generation workflow, customization settings, and integrated creative workspace.",
     out: "Developed a unified video creation environment that simplifies content production through AI-assisted automation.",
     tags: ["AI", "Python", "React", "TypeScript", "Video Generation", "UI/UX Design", "Full-Stack Development"],
-    video: "videos/project1.mp4",
+    video: "project1.mp4",
   },
   {
     title: "Phishing Guard",
@@ -39,7 +39,7 @@ var projects = [
     role: "Developed a Python-based detection system using URL analysis, phishing detection logic, and an interactive Streamlit interface.",
     out: "Built a security tool that helps users evaluate suspicious links and make safer browsing decisions.",
     tags: ["Python", "Streamlit", "Cybersecurity", "URL Analysis", "Phishing Detection", "Web Development"],
-    video: "videos/project2.mp4",
+    video: "project2.mp4",
   },
   {
     title: "I clip you",
@@ -47,7 +47,7 @@ var projects = [
     role: "Developed the full-stack application with automated highlight detection, video processing, transcription, caption integration, and customizable clip generation.",
     out: "Built a video repurposing solution that simplifies content creation and reduces manual editing effort.",
     tags: ["Python", "FastAPI", "React", "TypeScript", "FFmpeg", "AI", "Speech Recognition", "Video Processing", "Full-Stack Development"],
-    video: "videos/project3.mp4",
+    video: "project3.mp4",
   },
   {
     title: "Movie Recommendation System",
@@ -55,7 +55,7 @@ var projects = [
     role: "Developed the system using Python, implementing data preprocessing, recommendation logic, and an interactive user interface.",
     out: "Built a recommendation tool that simplifies movie discovery through relevant, data-driven suggestions.",
     tags: ["Python", "Pandas", "NumPy", "Machine Learning", "Recommendation Systems", "Data Analysis"],
-    video: "videos/project4.mp4",
+    video: "project4.mp4",
   },
   {
     title: "Present AI",
@@ -63,7 +63,7 @@ var projects = [
     role: "Developed the application using Python and Streamlit, integrating AI-assisted content generation, an interactive interface, and automated PowerPoint export.",
     out: "Built a streamlined presentation creation tool that reduces manual effort and simplifies the process of turning ideas into ready-to-use slides.",
     tags: ["Python", "Streamlit", "AI Integration", "PowerPoint Automation", "PPTX", "Application Development"],
-    video: "videos/project5.mp4",
+    video: "project5.mp4",
   }
 ];
 
