@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prachi Dighe – Portfolio</title>
+
+  <!-- Fonts from Google Fonts (needs internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- All the colors, sizes and animations live in style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Animated dots in the background (drawn by script.js) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Thin line at the very top that fills as you scroll down -->
+  <div id="scroll-progress"></div>
+
+  <!-- ============ TOP MENU ============ -->
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a class="logo" href="#about">Prachi Dighe</a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#qualifications">Qualifications</a>
+        <a href="#more">More</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ============ 1. ABOUT ME (the first screen) ============ -->
+    <section id="about" class="hero">
+      <div class="container hero-grid">
+
+        <!-- Left side: text -->
+        <div class="hero-text">
+          <h1 aria-label="Hello, I’m Prachi Dighe.">
+            <span class="hero-greeting">HELLO, I’M</span>
+            <span class="gradient-text hero-name" id="hero-name">PRACHI DIGHE.</span>
+          </h1>
+
+          <div class="taglines">
+            <span>Building Ideas.</span>
+            <span>Creating Experiences.</span>
+            <span>Exploring Possibilities.</span>
+          </div>
+
+          <p>I’m a passionate developer and creative problem-solver who turns ideas into <strong>meaningful digital experiences</strong>. From <strong>web applications</strong> to <strong>AI-powered solutions</strong>, I love experimenting with technology, learning new skills and bringing fresh concepts to life.</p>
+
+          <p class="quote">I believe great technology isn’t just about how it works — it’s about the experience it creates.</p>
+
+          <div class="button-row">
+            <a class="primary-button" href="#contact">Let’s build something meaningful.</a>
+            <a class="secondary-button" href="#projects">See my projects</a>
+          </div>
+
+          <div class="scroll-hint"><i></i>Scroll to see my story</div>
+        </div>
+
+        <!-- Right side: your photo + the code card that types itself -->
+        <div class="hero-visual">
+          <div class="photo-wrap">
+
+            <!-- Your photo. The file must be named prachi.jpg and sit next to index.html -->
+            <div class="photo-frame">
+              <img src="prachi.jpg" alt="Portrait of Prachi Dighe" width="900" height="895">
+            </div>
+
+            <!-- The little code card on top of the photo.
+                 In every line: --chars = number of characters in the line,
+                 --delay = when the typing of that line starts. -->
+            <div class="code-card code-card-overlap">
+              <div class="code-card-inner">
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="code-block" role="img" aria-label="Code snippet: Prachi is a developer who builds web apps and AI tools, works with Python, React and FastAPI, and is open to internships.">
+                  <span class="code-line" style="--chars:16; --delay:1s"><span class="code-key">const</span> <span class="code-var">prachi</span> = {</span>
+                  <span class="code-line" style="--chars:20; --delay:1.55s">  <span class="code-key">role</span>: <span class="code-string">"developer"</span>,</span>
+                  <span class="code-line" style="--chars:32; --delay:2.2s">  <span class="code-key">builds</span>: <span class="code-string">"web apps &amp; AI tools"</span>,</span>
+                  <span class="code-line" style="--chars:40; --delay:3.2s">  <span class="code-key">stack</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"React"</span>, <span class="code-string">"FastAPI"</span>],</span>
+                  <span class="code-line" style="--chars:25; --delay:4.45s">  <span class="code-key">open_to</span>: <span class="code-string">"internships"</span>,</span>
+                  <span class="code-line" style="--chars:4; --delay:5.25s">};<span class="cursor"></span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Green badge in the corner of the photo -->
+            <div class="status-badge"><i></i>Open to internships</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 2. QUALIFICATIONS AND SKILLS ============ -->
+    <section id="qualifications" class="section-spacing">
+      <div class="container">
+        <h2 class="reveal-heading">Qualifications</h2>
+
+        <!-- Timeline: the glowing line grows as you scroll -->
+        <div class="timeline" id="timeline">
+          <article class="timeline-item reveal-item">
+            <h3>Research Intern, TIFR</h3>
+            <div class="timeline-date">3 July to 1 August 2025 · Tata Institute of Fundamental Research, Mumbai</div>
+            <ul>
+              <li>Tested Resistive Plate Chamber (RPC) detectors and collected data with DAQ software in the High Energy Physics CMVD-RPC Lab.</li>
+              <li>Analysed the experimental data to evaluate detector performance.</li>
+              <li>Found and debugged faulty detector channels.</li>
+              <li>Installed and tested new electronics boards, and mounted SiPMs on 50 cm plastic scintillators.</li>
+              <li>Worked with the Qt framework behind the lab's DAQ program.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item reveal-item">
+            <h3>Diploma in Computer Engineering</h3>
+            <div class="timeline-date">Expected 2027 · Government Polytechnic, Bandra, Mumbai</div>
+          </article>
+
+          <article class="timeline-item reveal-item">
+            <h3>HSC, Science</h3>
+            <div class="timeline-date">Completed · Sathaye College, Mumbai</div>
+          </article>
+
+          <article class="timeline-item reveal-item">
+            <h3>SSC</h3>
+            <div class="timeline-date">Completed · Divine Child High School, Mumbai</div>
+          </article>
+        </div>
+
+        <h3 class="subheading reveal-heading">Skills</h3>
+        <div class="card-grid">
+          <div class="card reveal-item">
+            <h3>Languages and frameworks</h3>
+            <div class="chips">
+              <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">React.js</span><span class="chip">Django</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">SQL</span>
+            </div>
+          </div>
+          <div class="card reveal-item">
+            <h3>Data</h3>
+            <div class="chips">
+              <span class="chip">Pandas</span><span class="chip">Data analysis in R</span><span class="chip">Data structures</span>
+            </div>
+          </div>
+          <div class="card reveal-item">
+            <h3>Hardware and systems</h3>
+            <div class="chips">
+              <span class="chip">Hardware and networking</span><span class="chip">DAQ software</span><span class="chip">Microcontrollers</span><span class="chip">Embedded systems</span>
+            </div>
+          </div>
+          <div class="card reveal-item">
+            <h3>Tools</h3>
+            <div class="chips">
+              <span class="chip">Git and GitHub</span><span class="chip">MS Office</span><span class="chip">Qt (basic)</span><span class="chip">FFmpeg</span><span class="chip">Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. ADDITIONAL DETAILS ============ -->
+    <section id="more" class="section-spacing">
+      <div class="container">
+        <h2 class="reveal-heading">Additional details</h2>
+        <div class="card-grid">
+          <div class="card reveal-item">
+            <h3>Coursework</h3>
+            <div class="chips">
+              <span class="chip">Operating Systems</span><span class="chip">Software Engineering</span><span class="chip">Software Testing</span><span class="chip">Data Structures</span><span class="chip">Advanced Java</span><span class="chip">Next Generation Databases</span><span class="chip">Web Development with PHP</span><span class="chip">Mobile App Development</span><span class="chip">Cloud Computing</span><span class="chip">Computer Security</span><span class="chip">Internet of Things</span><span class="chip">AI and ML Fundamentals</span><span class="chip">Embedded Systems</span><span class="chip">Entrepreneurship</span>
+            </div>
+          </div>
+          <div class="card reveal-item">
+            <h3>Certifications</h3>
+            <div class="chips">
+              <span class="chip">MS-CIT</span><span class="chip">Typing course, 30 wpm</span><span class="chip">Communication skills</span><span class="chip">Presentation skills</span><span class="chip">Entrepreneurship</span><span class="chip">Machine learning using Python</span><span class="chip">Introduction to LaTeX</span><span class="chip">Programming in Java</span><span class="chip">Programming using C++</span>
+            </div>
+          </div>
+          <div class="card reveal-item">
+            <h3>Strengths</h3>
+            <div class="chips">
+              <span class="chip">Problem solving</span><span class="chip">Attention to detail</span><span class="chip">Teamwork</span><span class="chip">Communication</span><span class="chip">Time management</span><span class="chip">Adaptability</span><span class="chip">Quick learning</span>
+            </div>
+          </div>
+          <div class="card reveal-item">
+            <h3>Languages I speak</h3>
+            <div class="chips">
+              <span class="chip">English, fluent</span><span class="chip">Hindi, fluent</span><span class="chip">Marathi, fluent</span><span class="chip">French, basic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROJECTS ============
+         The cards are NOT written here. script.js builds them from the
+         list of projects at the top of that file. -->
+    <section id="projects">
+      <div class="projects-pin">
+        <div class="projects-track" id="projects-track">
+          <div class="projects-intro">
+            <h2 class="gradient-text">Projects</h2>
+            <p>Keep scrolling and the gallery slides sideways. Each project has a screen recording, a description and what I built.</p>
+          </div>
+        </div>
+        <div class="projects-progress"><i id="projects-progress-fill"></i></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="reveal-heading contact-heading">Have a project in mind? Let’s connect.</h2>
+        <p class="contact-intro">Reach me at</p>
+        <a class="contact-link gradient-text" href="mailto:prachi.dighe2006@gmail.com">prachi.dighe2006@gmail.com</a>
+        <a class="contact-link contact-phone gradient-text" href="tel:+919819184959">+91 98191 84959</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© Prachi Dighe · Mumbai</footer>
+
+  <!-- All the movement and the list of your projects live in script.js -->
+  <script src="script.js"></script>
+</body>
+</html>

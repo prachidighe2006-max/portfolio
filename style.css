@@ -1,0 +1,856 @@
+/* ==========================================================
+   PRACHI DIGHE – PORTFOLIO STYLES
+
+   Contents
+   1. Colors, fonts and basics
+   2. Background dots, progress line and top menu
+   3. First screen (about me)
+   4. Scroll-in animations
+   5. Qualifications timeline
+   6. Cards and chips
+   7. Projects (sideways scrolling gallery)
+   8. Contact and footer
+   9. Phones and reduced-motion settings
+   ========================================================== */
+
+
+/* ---------- 1. COLORS, FONTS AND BASICS ---------- */
+
+:root {
+  /* Change a color here and it changes everywhere on the site */
+  --bg: #070A12;          /* page background (very dark blue) */
+  --ink: #E8F0FF;         /* main text */
+  --muted: #93A3BF;       /* softer grey-blue text */
+  --line: #1C2740;        /* thin borders */
+  --card: #0E1424;        /* background of cards */
+  --cyan: #5CE1FF;        /* accent color 1 */
+  --violet: #8B5CFF;      /* accent color 2 */
+  --pink: #FF6FB5;        /* accent color 3 */
+  --on-accent: #04121A;   /* dark text used on top of bright buttons */
+  color-scheme: dark;
+
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* keeps content clear of the notch on phones */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* menu links glide instead of jumping */
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+/* The outline you see when moving through the page with the keyboard */
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Keeps page content centered and not too wide */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  position: relative;
+}
+
+.section-spacing {
+  padding: 120px 0 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  margin: 0;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(34px, 5.5vw, 64px);
+  margin-bottom: 36px;
+}
+
+/* Text filled with the cyan-to-violet gradient */
+.gradient-text {
+  background: linear-gradient(95deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;   /* sits above the background dots */
+}
+
+
+/* ---------- 2. BACKGROUND DOTS, PROGRESS LINE, TOP MENU ---------- */
+
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;   /* clicks go straight through it */
+}
+
+/* The line at the top that fills as you scroll */
+#scroll-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);   /* script.js changes this from 0 to 1 */
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  z-index: 60;
+}
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font: 700 20px var(--font-heading);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+/* The menu link of the section you are currently reading */
+.nav-links a.active {
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+
+/* ---------- 3. FIRST SCREEN (ABOUT ME) ---------- */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 96px 0 40px;
+  overflow: hidden;
+}
+
+/* The soft violet glow behind the photo */
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -8%;
+  top: 8%;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--violet) 30%, transparent), transparent 65%);
+  pointer-events: none;
+}
+
+.hero .container {
+  width: 100%;
+  position: relative;
+}
+
+/* Two columns: text on the left, photo on the right */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Syne", var(--font-heading);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* "HELLO, I'M" with the short line in front of it */
+.hero-greeting {
+  display: block;
+  font-size: clamp(22px, 3.4vw, 36px);
+  margin-bottom: 10px;
+}
+
+.hero-greeting::before {
+  content: "";
+  display: inline-block;
+  width: 48px;
+  height: 3px;
+  margin-right: 14px;
+  vertical-align: middle;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+}
+
+/* Your big name */
+.hero-name {
+  display: block;
+  font-size: clamp(40px, 7.4vw, 88px);   /* Syne is a very wide font, so this is kept modest */
+  padding-bottom: 0.1em;
+}
+
+/* "Building Ideas. Creating Experiences. Exploring Possibilities." */
+.taglines {
+  font: 700 clamp(22px, 3.6vw, 40px) / 1.25 var(--font-heading);
+  margin: 24px 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.taglines span:nth-child(1) { color: var(--cyan); }
+.taglines span:nth-child(2) { color: var(--violet); }
+.taglines span:nth-child(3) { color: var(--pink); }
+
+.hero p {
+  max-width: 34em;
+  font-size: 19px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.hero p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The italic quote with the violet bar on its left */
+.hero .quote {
+  border-left: 3px solid var(--violet);
+  padding: 4px 0 4px 18px;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--ink);
+  max-width: 34em;
+  margin: 0 0 32px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Big gradient button */
+.primary-button {
+  display: inline-block;
+  background: linear-gradient(95deg, var(--cyan), var(--violet));
+  color: var(--on-accent);
+  font: 700 clamp(18px, 2.4vw, 24px) var(--font-heading);
+  padding: 16px 32px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+/* Outlined button */
+.secondary-button {
+  display: inline-block;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font: 700 clamp(16px, 2vw, 20px) var(--font-heading);
+  padding: 14px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+}
+
+.secondary-button:hover {
+  border-color: var(--cyan);
+}
+
+/* "Scroll to see my story" with the dripping line */
+.scroll-hint {
+  margin-top: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.scroll-hint i {
+  width: 2px;
+  height: 44px;
+  background: linear-gradient(var(--cyan), transparent);
+  animation: drip 1.8s infinite;
+}
+
+/* Photo area */
+.photo-wrap {
+  position: relative;
+  padding-bottom: 96px;   /* room for the code card hanging below the photo */
+}
+
+/* Photo with the moving rainbow border */
+.photo-frame {
+  padding: 2px;   /* this 2px gap is what shows as the colored border */
+  border-radius: 30px;
+  background: linear-gradient(120deg, var(--cyan), var(--violet), var(--pink), var(--cyan));
+  background-size: 300% 300%;
+  animation: flow 9s linear infinite;
+  box-shadow: 0 30px 80px -30px var(--violet);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  object-position: 50% 18%;   /* which part of the photo stays visible when cropped */
+  border-radius: 28px;
+}
+
+/* The code card (same moving border as the photo) */
+.code-card {
+  padding: 2px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, var(--cyan), var(--violet), var(--pink), var(--cyan));
+  background-size: 300% 300%;
+  animation: flow 9s linear infinite;
+  box-shadow: 0 30px 80px -30px var(--violet);
+}
+
+/* Places the code card over the bottom-left corner of the photo */
+.code-card-overlap {
+  position: absolute;
+  left: -32px;
+  bottom: 0;
+  max-width: calc(100% + 8px);
+  box-shadow: 0 24px 60px -20px #000;
+}
+
+.code-card-inner {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px 22px 24px;
+}
+
+/* The three colored dots at the top of the card */
+.window-dots {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.window-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.window-dots i:nth-child(1) { background: var(--pink); }
+.window-dots i:nth-child(2) { background: var(--violet); }
+.window-dots i:nth-child(3) { background: var(--cyan); }
+
+.code-block {
+  font: 500 clamp(12.5px, 1.35vw, 15px) / 1.8 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--muted);
+}
+
+/* Each line "types itself": its width grows from 0 to its number of
+   characters, one character at a time (steps). */
+.code-line {
+  display: block;
+  white-space: pre;
+  overflow: hidden;
+  width: 0;
+  animation: type-line calc(var(--chars) * 30ms) steps(var(--chars)) forwards;
+  animation-delay: var(--delay);
+}
+
+.code-key    { color: var(--cyan); }
+.code-string { color: var(--pink); }
+.code-var    { color: var(--ink); }
+
+/* Blinking cursor at the end of the code */
+.cursor {
+  display: inline-block;
+  width: 9px;
+  height: 1.1em;
+  background: var(--cyan);
+  vertical-align: -0.2em;
+  margin-left: 3px;
+  animation: blink 1s steps(2) infinite;
+}
+
+/* "Open to internships" badge in the corner of the photo */
+.status-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* The pulsing green dot */
+.status-badge i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 10px #4ADE80;
+  animation: pulse 2s infinite;
+}
+
+/* The animations used above */
+@keyframes type-line { to { width: calc(var(--chars) * 1ch); } }
+@keyframes flow      { to { background-position: 300% 0; } }
+@keyframes blink     { 50% { opacity: 0; } }
+@keyframes pulse     { 50% { opacity: 0.4; } }
+@keyframes drip {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+
+/* ---------- 4. SCROLL-IN ANIMATIONS ----------
+   Elements start hidden. script.js adds the class "visible"
+   when they scroll into view, and the transition plays. */
+
+.reveal-heading {
+  clip-path: inset(0 100% 0 0);   /* fully hidden, wiped in from the left */
+  transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.reveal-heading.visible {
+  clip-path: inset(0 0 -10px 0);
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(34px) scale(0.98);
+  transition: opacity 0.7s, transform 0.7s;
+}
+
+.reveal-item.visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ---------- 5. QUALIFICATIONS TIMELINE ---------- */
+
+.timeline {
+  position: relative;
+  padding-left: 36px;
+  max-width: 760px;
+}
+
+/* The grey track and the glowing line on top of it */
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 3px;
+  border-radius: 3px;
+}
+
+.timeline::before {
+  bottom: 6px;
+  background: var(--line);
+}
+
+/* --progress goes from 0 to 1 while you scroll (set by script.js) */
+.timeline::after {
+  height: calc(var(--progress, 0) * (100% - 12px));
+  background: linear-gradient(var(--cyan), var(--violet));
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 40px;
+}
+
+/* The dot next to each item */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -43px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--line);
+  transition: 0.4s;
+}
+
+/* The dot lights up when the item appears */
+.timeline-item.visible::before {
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+}
+
+.timeline h3 {
+  font-size: 26px;
+}
+
+.timeline-date {
+  color: var(--cyan);
+  font-size: 15px;
+  font-weight: 500;
+  margin: 4px 0 10px;
+}
+
+.timeline ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.timeline li {
+  margin-bottom: 6px;
+}
+
+
+/* ---------- 6. CARDS AND CHIPS ---------- */
+
+.subheading {
+  font: 700 28px var(--font-heading);
+  margin: 64px 0 20px;
+}
+
+/* As many columns as fit, each at least 250px wide */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  overflow: hidden;
+}
+
+/* The cyan glow that follows your mouse inside a card */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), color-mix(in srgb, var(--cyan) 22%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card > * {
+  position: relative;
+}
+
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/* The little rounded labels (skills, coursework...) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+}
+
+
+/* ---------- 7. PROJECTS (SIDEWAYS SCROLLING GALLERY) ----------
+   The section is very tall. Inside it, the gallery stays stuck to the
+   screen ("sticky") while script.js slides the cards left as you scroll. */
+
+#projects {
+  height: 300vh;       /* script.js sets the exact height */
+  margin-top: 120px;
+}
+
+.projects-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 80px 0 56px;   /* keeps cards clear of the top menu and the bottom progress line */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.projects-track {
+  display: flex;
+  align-items: center;   /* centers the intro text and the cards vertically */
+  gap: 28px;
+  padding: 0 6vw;
+  will-change: transform;
+}
+
+.projects-intro {
+  flex: 0 0 min(440px, 80vw);
+}
+
+.projects-intro h2 {
+  margin-bottom: 18px;
+}
+
+.projects-intro p {
+  color: var(--muted);
+}
+
+.project-card {
+  /* Card width shrinks on short screens so the whole card fits in view.
+     Never narrower than 300px, never wider than 580px (or 84% of the screen). */
+  flex: 0 0 clamp(300px, calc((100vh - 450px) * 1.7778 + 44px), min(580px, 84vw));
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;   /* safety net: a very long description scrolls inside its card */
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+}
+
+/* The video area. With no video yet it shows a grid and a play button. */
+.video-box {
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, var(--line) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, var(--line) 23px 24px),
+    var(--bg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* show the whole recording, never crop it */
+  background: #000;
+}
+
+.play-button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  display: grid;
+  place-items: center;
+}
+
+/* The triangle inside the play button */
+.play-button::after {
+  content: "";
+  border-left: 16px solid var(--on-accent);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  margin-left: 5px;
+}
+
+.project-card h3 {
+  font-size: 30px;
+  margin: 18px 0 8px;
+}
+
+.project-card p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.project-card p b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The thin progress line at the bottom of the gallery */
+.projects-progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 28px;
+  height: 3px;
+  background: var(--line);
+  border-radius: 3px;
+}
+
+.projects-progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);   /* script.js grows this from 0 to 1 */
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  border-radius: 3px;
+}
+
+
+/* ---------- 8. CONTACT AND FOOTER ---------- */
+
+.contact {
+  padding: 140px 0 100px;
+  text-align: center;
+}
+
+.contact .contact-heading {
+  margin-bottom: 28px;
+}
+
+.contact p {
+  color: var(--muted);
+  max-width: 30em;
+  margin: 0 auto 28px;
+}
+
+/* "Reach me at" (listed after ".contact p" so it wins) */
+.contact .contact-intro {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.contact a.contact-link {
+  font: 700 clamp(24px, 5.4vw, 60px) var(--font-heading);
+  word-break: break-all;
+  text-decoration: none;
+}
+
+.contact a.contact-phone {
+  display: block;
+  margin-top: 16px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+
+/* ---------- 9. PHONES AND REDUCED-MOTION SETTINGS ---------- */
+
+/* Tablets and phones: stack the photo under the text */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .code-card-overlap {
+    left: 0;
+  }
+  .hero-name {
+    font-size: clamp(36px, 10.5vw, 96px);   /* one column on phones, so a bit more room */
+  }
+}
+
+/* Small phones: smaller code text so it fits */
+@media (max-width: 520px) {
+  .code-block {
+    font-size: 11.5px;
+  }
+}
+
+/* Phones: only the highlighted menu link stays visible */
+@media (max-width: 820px) {
+  .nav-links a:not(.active) {
+    display: none;
+  }
+}
+
+/* For people whose device asks for less motion: turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-heading { clip-path: none; transition: none; }
+  .reveal-item { opacity: 1; transform: none; transition: none; }
+  .scroll-hint i { animation: none; }
+  .photo-frame { animation: none; }
+  .code-line { animation: none; width: auto; }
+  .code-card, .cursor, .status-badge i { animation: none; }
+}
